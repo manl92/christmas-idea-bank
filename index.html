@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Christmas Idea Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:          oklch(0.985 0.004 230);
+    --surface:     #ffffff;
+    --ink:         oklch(0.245 0.018 165);
+    --ink-soft:    oklch(0.455 0.018 165);
+    --line:        oklch(0.915 0.006 230);
+    --line-soft:   oklch(0.945 0.005 230);
+    --accent:      oklch(0.715 0.17 52);
+    --accent-deep: oklch(0.535 0.145 45);
+    --accent-wash: oklch(0.965 0.03 65);
+    --green:       oklch(0.46 0.085 158);
+    --green-deep:  oklch(0.355 0.07 160);
+    --green-wash:  oklch(0.965 0.022 165);
+
+    --z-sticky:   100;
+    --z-modal:    210;
+
+    --maxw: 920px;
+    --ease:     cubic-bezier(.22,.61,.36,1);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-wash); }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 clamp(16px,4vw,40px); }
+
+  /* ---------- Header ---------- */
+  /* ---------- Controls ---------- */
+  .controls{
+    position:sticky; top:0; z-index:var(--z-sticky);
+    background:oklch(0.985 0.004 230 / 0.94);
+    backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .chips{
+    display:flex; flex-wrap:wrap; gap:6px;
+    padding:10px clamp(16px,4vw,40px) 8px;
+    max-width:var(--maxw); margin:0 auto;
+  }
+  .chip{
+    font:inherit; font-size:.8rem; font-weight:500; cursor:pointer;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
+    padding:5px 12px; border-radius:999px;
+    transition:background .14s var(--ease-out), color .14s var(--ease-out),
+      border-color .14s var(--ease-out), transform .1s var(--ease-out);
+    white-space:nowrap;
+  }
+  .chip .n{ font-variant-numeric:tabular-nums; margin-left:3px; opacity:.55; }
+  @media (hover:hover) and (pointer:fine){
+    .chip:hover{ border-color:var(--accent); color:var(--ink); }
+  }
+  .chip:active{ transform:scale(0.94); }
+  .chip[aria-pressed="true"]{
+    background:var(--accent); border-color:var(--accent);
+    color:oklch(0.22 0.03 60); font-weight:600;
+  }
+  .chip[aria-pressed="true"] .n{ opacity:.65; }
+
+
+  /* ---------- Cards ---------- */
+  main{ padding:0 0 80px; }
+  .list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    grid-auto-rows:164px;
+    gap:10px;
+    padding-top:16px;
+  }
+
+  .card{
+    display:flex; flex-direction:column;
+    width:100%; text-align:left; cursor:pointer;
+    background:var(--surface); color:inherit; font:inherit;
+    border:1px solid var(--line); border-radius:12px;
+    padding:15px 16px 13px;
+    transition:border-color .15s var(--ease-out), transform .15s var(--ease-out), box-shadow .15s var(--ease-out);
+  }
+  @media (hover:hover) and (pointer:fine){
+    .card:hover{
+      border-color:var(--accent);
+      box-shadow:0 3px 8px oklch(0.4 0.08 52 / 0.1);
+      transform:translateY(-2px);
+    }
+  }
+  .card:active{ transform:scale(0.98); transition-duration:.08s; }
+  .card:focus-visible{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-wash);
+  }
+
+  .ccontent{ flex:1; overflow:hidden; }
+  .ctitle{
+    font-size:.9rem; font-weight:600; letter-spacing:-0.012em;
+    line-height:1.3; color:var(--ink); margin:0 0 5px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .cdesc{
+    font-size:.78rem; color:var(--ink-soft); line-height:1.42; margin:0;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .cfooter{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:8px; padding-top:10px; flex-shrink:0;
+  }
+  .ctag{
+    font-size:.58rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--green-deep); background:var(--green-wash);
+    padding:2px 6px; border-radius:4px; white-space:nowrap;
+  }
+  .cyear{
+    font-size:.73rem; color:var(--ink-soft);
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+
+
+  .empty{ text-align:center; padding:56px 20px; color:var(--ink-soft); display:none; }
+  .empty.show{ display:block; }
+  .empty b{ display:block; font-family:"Fraunces",serif; font-size:1.1rem; color:var(--ink); margin-bottom:5px; }
+
+  /* ---------- Dialog ---------- */
+  dialog.modal{
+    border:none; border-radius:14px; padding:0;
+    max-width:700px; width:calc(100vw - 32px);
+    max-height:calc(100vh - 48px);
+    background:var(--surface); color:var(--ink);
+    box-shadow:0 20px 50px -12px oklch(0.2 0.04 160 / 0.38);
+    overflow:hidden;
+    /* exit / default state */
+    opacity:0;
+    transform:scale(0.97) translateY(8px);
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  dialog.modal[open]{
+    opacity:1;
+    transform:scale(1) translateY(0);
+  }
+  @starting-style{
+    dialog.modal[open]{
+      opacity:0;
+      transform:scale(0.97) translateY(8px);
+    }
+  }
+  dialog.modal::backdrop{
+    background:oklch(0.2 0.03 165 / 0);
+    backdrop-filter:blur(3px);
+    transition:
+      background 200ms var(--ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  dialog.modal[open]::backdrop{
+    background:oklch(0.2 0.03 165 / 0.52);
+  }
+  @starting-style{
+    dialog.modal[open]::backdrop{
+      background:oklch(0.2 0.03 165 / 0);
+    }
+  }
+  .modal .scroll{ max-height:calc(100vh - 48px); overflow:auto; }
+  .modal .mimg{
+    width:100%; max-height:42vh; object-fit:cover;
+    display:block; background:var(--green-wash);
+  }
+  .modal .mbody{ padding:22px clamp(20px,4vw,34px) 28px; }
+  .modal .mmeta{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:11px; padding-right:40px; }
+  .modal .mtag{
+    font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--green-deep); background:var(--green-wash);
+    padding:3px 7px; border-radius:4px;
+  }
+  .modal .myr{ font-size:.76rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .modal .msrc{ font-size:.76rem; color:var(--ink-soft); }
+  .modal .mtheme{ margin-left:auto; font-size:.74rem; color:var(--accent-deep); font-weight:600; }
+  .modal h2{
+    font-family:"Fraunces",Georgia,serif; font-weight:600;
+    font-size:clamp(1.35rem,3vw,1.8rem); line-height:1.12;
+    letter-spacing:-0.02em; margin:0 0 11px; text-wrap:balance;
+  }
+  .modal .mslogan{
+    font-family:"Fraunces",Georgia,serif; font-style:italic;
+    font-size:1.05rem; line-height:1.4; color:var(--accent-deep);
+    margin:0 0 15px; padding-left:13px; border-left:2px solid var(--accent);
+  }
+  .modal .mdetail{
+    font-size:.95rem; line-height:1.65; color:var(--ink);
+    margin:0; max-width:60ch;
+  }
+  .modal .mtags{ display:flex; flex-wrap:wrap; gap:5px; margin-top:18px; }
+  .modal .mtags span{
+    font-size:.68rem; color:var(--ink-soft);
+    border:1px solid var(--line); padding:3px 9px; border-radius:999px;
+  }
+  .modal .close{
+    position:absolute; top:11px; right:11px;
+    width:32px; height:32px; border-radius:50%;
+    border:none; background:oklch(1 0 0 / 0.9); color:var(--ink);
+    cursor:pointer; font-size:17px; line-height:1;
+    display:grid; place-items:center;
+    box-shadow:0 1px 6px oklch(0.2 0 0 / 0.14);
+    transition:background .12s var(--ease);
+  }
+  .modal .close:hover{ background:#fff; }
+
+  footer.site{
+    border-top:1px solid var(--line);
+    padding:20px 0 36px; color:var(--ink-soft); font-size:.78rem;
+  }
+  footer.site p{ margin:0; max-width:60ch; }
+  footer.site .ft-brand{ color:var(--ink); font-weight:600; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ scroll-behavior:auto !important; }
+    .card, .chip{ transition:none !important; transform:none !important; }
+    dialog.modal, dialog.modal::backdrop{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <div class="chips" id="themechips" role="group" aria-label="Filter by theme"></div>
+</div>
+
+<main class="wrap">
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty"><b>Nothing here</b>Try a different theme.</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><span class="ft-brand">Christmas Idea Bank.</span> Campaign concepts from team presentations 2020–2024.</p>
+  </div>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="m-title">
+  <button class="close" id="m-close" aria-label="Close">✕</button>
+  <div class="scroll">
+    <img class="mimg" id="m-img" alt="" hidden />
+    <div class="mbody">
+      <div class="mmeta">
+        <span class="mtag" id="m-tag"></span>
+        <span class="myr" id="m-yr"></span>
+        <span class="msrc" id="m-src"></span>
+        <span class="mtheme" id="m-theme"></span>
+      </div>
+      <h2 id="m-title"></h2>
+      <p class="mslogan" id="m-slogan"></p>
+      <p class="mdetail" id="m-detail"></p>
+      <div class="mtags" id="m-tags"></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+document.documentElement.classList.add('js');
+
+const THEMES = [
+  ["all",        "All ideas"],
+  ["dreams",     "Dreams & wishes"],
+  ["experiences","Experiences, not things"],
+  ["memories",   "Memories over material"],
+  ["globe",      "Worlds in a snow-globe"],
+  ["wrong",      "No wrong gift"],
+  ["wrap",       "Wrap the unwrappable"],
+  ["countdown",  "Letters & countdowns"],
+  ["traditions", "A different Christmas"],
+  ["rush",       "Beat the last-minute rush"],
+  ["activations","Activations & good causes"],
+];
+const THEME_LABEL = Object.fromEntries(THEMES.map(t=>t));
+
+const IDEAS = [
+  // ---------- Dreams & wishes ----------
+  {theme:"dreams",year:2020,title:"Realize unrealized dreams",src:"2020 strategy",img:null,tone:"t-orange",
+   slogan:"Padovanok svajonę! · Give a dream, it's never too late",
+   one:"An emotional film where a lifelong dream finally comes true.",
+   detail:"A boy dreams of becoming a racer; life rushes by and the dream stays on the shelf, until his grandchildren find his old drawings and gift him a supercar voucher. Paired with 5–6 short, funny 'dream stories' split by category (hotels, spa, restaurant, supercars, water, air).",
+   tags:["Film","Concept"]},
+  {theme:"dreams",year:2021,title:"The closest to your dreams",src:"2021 decks",img:null,tone:"t-green",
+   slogan:"Arčiausiai tavo norų · The closest to your dreams",
+   one:"A child gets a voucher and grows into the real thing.",
+   detail:"A little girl gets a flight voucher and becomes a real pilot; a boy with a supercar voucher grows into a racer. Option to collaborate with a real pilot or the team's own racer.",
+   tags:["Film","Concept"]},
+  {theme:"dreams",year:2021,title:"Become the hero of your own fairy tale",src:"2021 decks",img:"assets/dreams-hero.jpg",
+   slogan:"Become the hero of your own fairy tale",
+   one:"Dare to make your dreams come true, and we'll help.",
+   detail:"A bold, fantasy-flavoured direction: you are the protagonist, and the gift is permission to finally act on a long-held wish.",
+   tags:["Concept","Slogan"]},
+  {theme:"dreams",year:2021,title:"Mission (im)possible with GD",src:"2021 decks",img:"assets/dreams-mission.jpg",
+   slogan:"Everything is possible with GD",
+   one:"An action-movie, one-shot film: nothing is off-limits.",
+   detail:"GD fulfils dreams and pushes you past your limits: surprise loved ones with something they'd never dare buy themselves. Shot as a single take with action-movie energy.",
+   tags:["Film","Concept"]},
+  {theme:"dreams",year:2024,title:"When did you last make a dream come true?",src:"2024 · Anna Nawracaj",img:"assets/dreams-anna-dreamtrue.jpg",
+   slogan:"When was the last time you helped someone's dream come true?",
+   one:"A question that reframes gifting as dream-granting.",
+   detail:"Positions the voucher as the moment you become someone's dream-maker, not just a present-buyer.",
+   tags:["Concept","Slogan"]},
+  {theme:"dreams",year:2024,title:"Where wishes meet reality",src:"2024 · Akvilė",img:"assets/dreams-akvile-wishes.jpg",
+   slogan:"Give the gift of dreams, let dreams become reality",
+   one:"The best gifts are felt, not just seen.",
+   detail:"With Gera dovana you don't just look at the gift: you actually live it. A dreamy, wish-into-world visual direction.",
+   tags:["Concept","Visual"]},
+  {theme:"dreams",year:2024,title:"We create Christmas miracles ourselves",src:"2024 · Indrė Motuzienė",img:null,tone:"t-ink",
+   slogan:"Kalėdų stebuklus sukuriame patys · Christmas miracles under the tree",
+   one:"Miracles aren't bought: they're made, with a little help.",
+   detail:"You don't need something pricey or huge: cosy time together, unrepeatable memories and fulfilled dreams are the real miracles, and our gifts make them happen, during Christmas and long after.",
+   tags:["Concept","Slogan"]},
+
+  // ---------- Experiences, not things ----------
+  {theme:"experiences",year:2022,title:"Give experiences, not things",src:"2022 decks",img:"assets/exp-not-things.jpg",
+   slogan:"Prieks dāvināt · Pleasure to give",
+   one:"A film matching every relationship to the experience that fits it.",
+   detail:"Give your partner a getaway, your mum a restaurant night, your kid their first time doing something new. The most important gift is time with the people who love you.",
+   tags:["Film","Concept"]},
+  {theme:"experiences",year:2022,title:"The gift that stands out",src:"2022 decks",img:"assets/exp-stands-out.jpg",
+   slogan:"Experiences can fit under a Christmas tree",
+   one:"Among a mountain of gifts, one visibly stands apart.",
+   detail:"Not the newest toy or the biggest box: the gift of experience. Visual idea: a man in a racer's costume squeezed under the tree among the parcels, because an experience belongs there too.",
+   tags:["Visual","Concept"]},
+  {theme:"experiences",year:2022,title:"Decorate the tree with experiences",src:"2022 decks",img:"assets/exp-ornaments.jpg",
+   slogan:"Decorate your Christmas tree with experiences!",
+   one:"Our gifts shown as vintage Christmas ornaments.",
+   detail:"Experience gifts hang on the tree like nostalgic glass toys, and the tree itself becomes a display of things to do.",
+   tags:["Visual"]},
+  {theme:"experiences",year:2022,title:"Offer the joy of discovery",src:"2022 decks",img:"assets/exp-joy-discovery.jpg",
+   slogan:"Padovanok atradimą! · Offer the joy of discovery",
+   one:"A character paired with the experience that unlocks them.",
+   detail:"Show a person plus the one item that represents their gift (the rugged biker, the spa-day guy), capturing the joy of trying something new.",
+   tags:["Visual","Concept"]},
+  {theme:"experiences",year:2023,title:"Unwrap the thrills",src:"2023 · Lieliska dāvana",img:"assets/exp-lv-unwrap-thrills.jpg",
+   slogan:"Unwrap the Thrills: Adventure Gifts for Every Passion!",
+   one:"From sky-high flights to serene spa days, with 2000+ adventures.",
+   detail:"A festive tree surrounded by wrapped adventure gifts, each box a different experience. Supported with custom stamps and ticket-style vouchers.",
+   tags:["Concept","Visual"]},
+  {theme:"experiences",year:2023,title:"Never barefoot with us",src:"2023 decks",img:"assets/exp-barefoot-socks.jpg",
+   slogan:"Per Kalėdas su mumis niekada neliksi basas · You'll never be barefoot with us",
+   one:"A play on the Lithuanian saying for being left with nothing.",
+   detail:"In Lithuania, 'left barefoot' means 'left with nothing'. Knitted socks holding a gift card: with us, you're never empty-handed at Christmas.",
+   tags:["Visual","Concept"]},
+  {theme:"experiences",year:2024,title:"Small things, big adventures",src:"2024 · Viktorija M.",img:null,tone:"t-orange",
+   slogan:"Maži dalykai – dideli įspūdžiai · Small things for big adventures",
+   one:"A tiny toy car under the tree stands for a giant experience.",
+   detail:"A small Ferrari toy in its plastic pack sitting under the tree: small object, huge impression.",
+   tags:["Concept","Slogan"]},
+
+  // ---------- Memories over material ----------
+  {theme:"memories",year:2023,title:"A gift that doesn't melt",src:"2023 decks",img:"assets/mem-unmelting.jpg",
+   slogan:"Unmelting gifts",
+   one:"Snowmen and objects that never disappear with the first warmth.",
+   detail:"Less green-and-red, more childhood-winter magic: experiences shaped from snow (a hot-air balloon, a supercar) that, unlike snow, never melt away.",
+   tags:["Visual","Concept"]},
+  {theme:"memories",year:2023,title:"Snowflakes melt, memories don't",src:"2023 · Inga",img:"assets/mem-snowflakes.jpg",
+   slogan:"Snowflakes melt, memories not!",
+   one:"Cover the brand in paper snowflakes, a shared childhood memory.",
+   detail:"Paper snowflakes carry the same nostalgic, warm note our gifts do. They can form our category icons, or fall like a blizzard revealing products in video, and they're easy in-store décor.",
+   tags:["Visual","Decoration"]},
+  {theme:"memories",year:2024,title:"Snow melts, memories stay forever",src:"2024 · Inga",img:"assets/mem-snow-melts.jpg",
+   slogan:"Snow melts, memories stays forever!",
+   one:"Nostalgic miniature winter scenes instead of one focal object.",
+   detail:"Crispy-cold white winter days (forest, town, mountain, frozen lake) with people just having fun. Try reversing the palette: white as the main colour, green as the secondary.",
+   tags:["Visual","Concept"]},
+  {theme:"memories",year:2024,title:"Give a childhood memory",src:"2024 · Viktorija M.",img:null,tone:"t-green",
+   slogan:"Dovanok vaikystės vertą prisiminimą · Give a childhood memory",
+   one:"A Gera dovana Christmas carousel shaped like our gifts.",
+   detail:"A festive carousel built from a car, a hot-air balloon, a boat, gifting the feeling of being a kid again.",
+   tags:["Concept","Visual"]},
+  {theme:"memories",year:2021,title:"Wake up the inner child",src:"2021 decks",img:"assets/mem-inner-child.jpg",
+   slogan:"Wake up the inner child",
+   one:"Childhood desires stay with us, so let them out to play.",
+   detail:"Encourage your inner child to enjoy playful, happy moments. Childhood dreams never really leave us.",
+   tags:["Concept","Slogan"]},
+  {theme:"memories",year:2024,title:"Leave a mark in the heart, not the shelf",src:"2024 · Anna Nawracaj",img:null,tone:"t-ink",
+   slogan:"Real Christmas magic leaves marks in the heart, not the shelf",
+   one:"Reject clutter: give something that actually stays with a person.",
+   detail:"Frames physical presents as shelf-fillers and experiences as the thing you actually remember years later.",
+   tags:["Concept","Slogan"]},
+
+  // ---------- Worlds in a snow-globe ----------
+  {theme:"globe",year:2023,title:"Christmas in a snow globe",src:"2023 decks",img:"assets/globe-snowball.jpg",
+   slogan:"Sninga įspūdžiais · It's snowing with impressions",
+   one:"Our whole assortment shaken up inside a snow globe.",
+   detail:"Inspired by the Chanel snow-globe ad: put something representing Christmas and our categories inside the glass, and let the impressions snow down.",
+   tags:["Visual","Concept"]},
+  {theme:"globe",year:2024,title:"See the true gift inside",src:"2024 · Lieliska dāvana",img:"assets/globe-truegift.jpg",
+   slogan:"Unwrap their dreams this Christmas!",
+   one:"A big gift box you can see into, full of experiences.",
+   detail:"A see-through Christmas box packed with miniature experience gifts, so the recipient glimpses all the possibilities inside before they even choose.",
+   tags:["Visual","Concept"]},
+  {theme:"globe",year:2024,title:"All gifts in one adventure village",src:"2024 · Lieliska dāvana",img:"assets/globe-village.jpg",
+   slogan:"Open the world with a gift",
+   one:"A whole world of experiences inside a single snowflake.",
+   detail:"Like the opening of The Grinch, where a city sits inside a snowflake: a Lieliska dāvana town where everyone is mid-adventure.",
+   tags:["Visual","Concept"]},
+  {theme:"globe",year:2022,title:"GD Christmas Town",src:"2022 decks",img:"assets/globe-town.jpg",
+   slogan:"We bring experiences to every household",
+   one:"An illustrated snowy city with our logo glowing in every home.",
+   detail:"A snowy night town, lights everywhere, 'Gera dovana' on the city sign and the logo popping up in each window. Works as a still, in motion, or as a 15-second clip.",
+   tags:["Visual","Film"]},
+  {theme:"globe",year:2024,title:"The elephant, secret Santa",src:"2024 · Lieliska dāvana",img:"assets/globe-elephant.jpg",
+   slogan:"Gigantic surprises await under the tree!",
+   one:"Our mascot blows experience gifts under the tree.",
+   detail:"Lean into the elephant across our communication: here he's the secret Santa who trumpets gifts beneath the Christmas tree.",
+   tags:["Mascot","Visual"]},
+  {theme:"globe",year:2024,title:"Where 2024 landed: the snow-globe bento",src:"2024 key visual",img:"assets/globe-final.jpg",
+   slogan:"Išlaisvink Kalėdas įspūdžiais! · Set Christmas free with impressions, 3500+ gifts",
+   one:"The refined direction: snow-globe worlds in a clean modular grid.",
+   detail:"The polished 2024 key visual: snow-globe worlds arranged in a tidy bento grid with the orange brand accent. A useful starting point if we revisit the globe motif.",
+   tags:["Key visual","Visual"]},
+  {theme:"globe",year:2021,title:"A miniature world to get lost in",src:"2021 · reference",img:"assets/globe-petit-prince.jpg",
+   slogan:"",
+   one:"Mood reference: a tiny, lit-up world built from books.",
+   detail:"A visual-language reference (à la Le Petit Prince): intimate, handcrafted miniature worlds you want to lean right into. The earliest sighting of the 'world-in-miniature' thread that keeps coming back.",
+   tags:["Reference","Visual"]},
+
+  // ---------- No wrong gift ----------
+  {theme:"wrong",year:2024,title:"Santa mixed up your house?",src:"2024 decks",img:null,tone:"t-orange",
+   slogan:"No worries, swap your gift for one of 3500 experiences",
+   one:"Split-screen of confused recipients holding the wrong gift.",
+   detail:"Wildly different households get each other's gifts (the rugged adventurer gets a spa day, grandma gets skydiving), and our easy exchange fixes it. In the background Santa flies off, a little flustered.",
+   tags:["Film","USP"]},
+  {theme:"wrong",year:2024,title:"Santa's gift-exchange department",src:"2024 decks",img:null,tone:"t-green",
+   slogan:"You won't go through this hassle with Gera dovana",
+   one:"Elves run a swap counter the day after Christmas.",
+   detail:"A funny North-Pole 'returns desk' where everyone happily swaps gifts, set against the real-world hassle of long lines and receipts. Three visual takes were explored.",
+   tags:["Film","USP"]},
+  {theme:"wrong",year:2024,title:"No receipts, no wrong gifts",src:"2024 value prop",img:null,tone:"t-ink",
+   slogan:"Easy to exchange, easy to choose",
+   one:"The core advantage, stated plainly.",
+   detail:"Even if you don't know exactly what someone wants, they can swap it: no receipts, no trip to a store, thousands of gifts to choose from. Value for the buyer and the receiver alike.",
+   tags:["USP","Concept"]},
+  {theme:"wrong",year:2024,title:"Carousel of gifts",src:"2024 · Akvilė",img:"assets/wrong-carousel.jpg",
+   slogan:"Spin to discover Christmas gifts · Give the gift of choice",
+   one:"Because who really knows what they want?",
+   detail:"A spinning carousel of experiences (hot-air balloon, supercar, boat, spa) lets the recipient choose. Just look and pick.",
+   tags:["Concept","Visual"]},
+
+  // ---------- Wrap the unwrappable ----------
+  {theme:"wrap",year:2023,title:"Unwrap your Christmas experience",src:"2023 decks",img:"assets/wrap-bombadar.jpg",
+   slogan:"Unwrap your Christmas experience",
+   one:"Wrap real objects (a car, a bike, a plane) as the gift.",
+   detail:"Do the opposite of hiding a gift: wrap the experience itself, exactly as it is. Also proposed as social video (wrapping bicycles, lamps, even cars).",
+   tags:["Visual","Social"]},
+  {theme:"wrap",year:2023,title:"The gift that's bursting",src:"2023 decks",img:"assets/wrap-bloated.jpg",
+   slogan:"",
+   one:"One Christmas gift, too big for its own wrapping.",
+   detail:"A single hero object: a present so full of experience it's 'bloated', bursting at the seams of its paper and ribbon.",
+   tags:["Visual","Concept"]},
+  {theme:"wrap",year:2024,title:"Unwrappable. Unforgettable.",src:"2024 · Anna Nawracaj",img:null,tone:"t-green",
+   slogan:"We wrapped it in our voucher, so you don't have to",
+   one:"The experience is already wrapped, in the card.",
+   detail:"Plays on the fact that you can't gift-wrap a hot-air balloon ride: we've packaged the un-packageable for you.",
+   tags:["Concept","Slogan"]},
+
+  // ---------- Letters & countdowns ----------
+  {theme:"countdown",year:2023,title:"Letter to Santa contest",src:"2023 · Viktorija M.",img:"assets/count-letter-santa.jpg",
+   slogan:"#geradovanachristmas",
+   one:"Write a letter, drop it at our delivery, win a balloon flight.",
+   detail:"Send a Christmas letter to Gera dovana's Christmas delivery, snap a photo in our gift shop, share with the hashtag and win a hot-air-balloon flight. Builds on the 2020 paper-letters idea.",
+   tags:["Activation","POS","Social"]},
+  {theme:"countdown",year:2024,title:"Best gifts come in small envelopes",src:"2024 · Anna Nawracaj",img:"assets/count-anna-envelopes.jpg",
+   slogan:"Best gifts come in small envelopes…",
+   one:"A whole life told through the envelopes one family exchanges.",
+   detail:"An ultrasound photo, pocket money from grandma, a university acceptance letter, and finally a grown son handing his father a voucher for a pilot course. The envelope carries the biggest moments.",
+   tags:["Film","Concept"]},
+  {theme:"countdown",year:2023,title:"Advent calendar of experiences",src:"2023 · Super prezenty",img:"assets/count-pl-advent.jpg",
+   slogan:"Podaruj czas pełen przeżyć · Give a period full of experiences",
+   one:"An advent calendar where gifts jump out of the windows.",
+   detail:"Each day reveals an experience (a car, a balloon, a parachute jump) instead of chocolate, or chocolates shaped like our gifts. Optional charity windows for kids in need. (An advent promo also ran in 2020.)",
+   tags:["Activation","POS"]},
+  {theme:"countdown",year:2024,title:"Collect the impressions",src:"2024 decks",img:"assets/count-collect-puzzle.jpg",
+   slogan:"Surink įspūdžius! · Collect impressions!",
+   one:"A half-finished puzzle with an experience on every piece.",
+   detail:"Each puzzle piece shows an experience (a Ferrari, a balloon, a trampoline, a dinner) with empty spaces left to fill in: collect memories through the year.",
+   tags:["Visual","Concept"]},
+  {theme:"countdown",year:2024,title:"What's in the last sock?",src:"2024 decks",img:"assets/count-socks.jpg",
+   slogan:"Kas šiemet? · What will it be this year?",
+   one:"A row of stockings, each holding an experience, and the last is empty.",
+   detail:"Every sock holds something (a Ferrari, a hot-air balloon), and the final one is empty: what will this year's gift be?",
+   tags:["Visual","Concept"]},
+  {theme:"countdown",year:2023,title:"TikTok & Reels advent calendar",src:"2023 · Viktorija M.",img:null,tone:"t-orange",
+   slogan:"",
+   one:"A daily countdown of short, festive content.",
+   detail:"An advent calendar of Reels and TikToks tied to the campaign: DIY décor, cooking, gift-wrapping, user content, influencers and contests.",
+   tags:["Social","Activation"]},
+
+  // ---------- A different Christmas ----------
+  {theme:"traditions",year:2022,title:"Old traditions, new traditions",src:"2022 decks",img:"assets/trad-combine.jpg",
+   slogan:"Let's combine traditions and your new ones",
+   one:"A traditional Christmas table transforms into yours.",
+   detail:"Show a contrasting transition from the classic Christmas table to a different one, dressed with Gera dovana experiences.",
+   tags:["Concept","Visual"]},
+  {theme:"traditions",year:2022,title:"What about the food?",src:"2022 decks",img:"assets/trad-food.jpg",
+   slogan:"",
+   one:"Skip the traditional salads: gift a different Christmas meal.",
+   detail:"Plan a different Christmas Eve menu, or gift a family dinner at a restaurant. Forget the usual herring and bakery.",
+   tags:["Concept"]},
+  {theme:"traditions",year:2022,title:"A non-traditional Christmas",src:"2022 decks",img:null,tone:"t-green",
+   slogan:"For your unique, authentic Christmas, with 3000+ gifts",
+   one:"The usual traditions aren't right for everyone.",
+   detail:"Christmas doesn't have to be the same every year: create new traditions, or add a little twist to the ones you already have.",
+   tags:["Concept","Slogan"]},
+  {theme:"traditions",year:2021,title:"Christmas festival at home",src:"2021 decks",img:null,tone:"t-orange",
+   slogan:"Gera dovana: a Christmas festival at your home",
+   one:"Colleagues party like a gift factory, then head home for the real thing.",
+   detail:"A workplace 'festival' winds down and everyone heads home to their families for the real celebration. Products (vouchers, gift sets, even a Lamborghini) appear in the scene.",
+   tags:["Film","Concept"]},
+  {theme:"traditions",year:2022,title:"Choose a unique place to celebrate",src:"2022 decks",img:"assets/trad-unique-place.jpg",
+   slogan:"Create new traditions and new memories!",
+   one:"Stargazing in Molėtai, a little winter house in the forest.",
+   detail:"Imagine Christmas morning somewhere new: a glass cabin, a lakeside deck, a wood-fired forest house. New place, new memories.",
+   tags:["Concept","Visual"]},
+  {theme:"traditions",year:2023,title:"Peaceful holidays",src:"2023 decks",img:"assets/trad-peaceful.jpg",
+   slogan:"Ramios šventės su Gera dovana · Peaceful holidays with Gera dovana",
+   one:"Everyone's overwhelmed by Christmas prep, and we're the calm.",
+   detail:"A teaser of surreal, overloaded figures with heads full of to-dos, resolving into calm. 'With us you'll always be on time.'",
+   tags:["Concept","Visual"]},
+  {theme:"traditions",year:2023,title:"Have a peaceful Christmas",src:"2023 decks",img:"assets/trad-have-peaceful.jpg",
+   slogan:"Have a peaceful Christmas with Gera dovana",
+   one:"Everyone craves peace, and that's exactly what we sell.",
+   detail:"Lean into calm: spa days, forest houses with jacuzzis and other quiet escapes, in a soft, minimal 3D world.",
+   tags:["Concept","Visual"]},
+  {theme:"traditions",year:2024,title:"Open the door to new adventures",src:"2024 · Super prezenty",img:"assets/trad-open-door.jpg",
+   slogan:"Open the door for new adventures",
+   one:"Step out of your comfort zone into endless experiences.",
+   detail:"Sometimes you have to find the right door to open up new opportunities, for your loved ones and for yourself.",
+   tags:["Concept","Visual"]},
+  {theme:"traditions",year:2024,title:"Crazy Christmas dinner",src:"2024 · Super prezenty",img:"assets/trad-crazy-dinner.jpg",
+   slogan:"You will stand out from the crowd at Christmas with us",
+   one:"Drop a skydiver into the middle of the family dinner.",
+   detail:"A surreal, high-energy Christmas dinner where an experience literally parachutes in: be the one who gives the unexpected.",
+   tags:["Visual","Concept"]},
+
+  // ---------- Beat the last-minute rush ----------
+  {theme:"rush",year:2023,title:"Gera Dovana Island",src:"2023 decks",img:"assets/rush-island.jpg",
+   slogan:"",
+   one:"A secret gift island for last-minute shoppers.",
+   detail:"People love buying gifts at the last minute, so we give them access to a secret gift island where they can sort a present in one minute.",
+   tags:["Concept","Visual"]},
+  {theme:"rush",year:2024,title:"You don't need to…",src:"2024 · Akvilė",img:null,tone:"t-orange",
+   slogan:"You don't need to climb Everest to find the perfect gift; good gifts are here",
+   one:"No traffic, no panic, no charades: it's all about simplicity.",
+   detail:"A run of lines on one idea: you don't need to sit in traffic, queue, or play guessing games to find a great Christmas gift. It's already here.",
+   tags:["Concept","Slogan"]},
+  {theme:"rush",year:2023,title:"Always on time",src:"2023 decks",img:null,tone:"t-green",
+   slogan:"With us you will always be on time",
+   one:"A supercar racing home with the Christmas tree strapped on top.",
+   detail:"A quick, shareable visual: no matter how late you've left it, a digital experience gift arrives in a minute.",
+   tags:["Visual","USP"]},
+  {theme:"rush",year:2022,title:"The last-minute light",src:"2022 decks",img:null,tone:"t-ink",
+   slogan:"",
+   one:"In a town of windows, one lights up just before the bell.",
+   detail:"Video: the same town of glowing homes, then we zoom to one window where the light flickers on at the last second: a last-minute gift, sorted.",
+   tags:["Film","Visual"]},
+
+  // ---------- Activations & good causes ----------
+  {theme:"activations",year:2023,title:"AR filters & games",src:"2023 · Viktorija M.",img:"assets/act-ar-filters.jpg",
+   slogan:"",
+   one:"Christmas-themed Instagram / TikTok AR filters and games.",
+   detail:"Encourage influencers to use them for more engaging content and to grow brand awareness.",
+   tags:["Social","Activation"]},
+  {theme:"activations",year:2023,title:"Voucher hunt",src:"2023 · Lucie Sovova",img:null,tone:"t-green",
+   slogan:"First come, first takes",
+   one:"Hide a real voucher in the city and drop hints online.",
+   detail:"Stash a voucher somewhere public, post a video of the spot, then give followers clues to find it. Repeatable, high-engagement, very low-cost.",
+   tags:["Social","Activation"]},
+  {theme:"activations",year:2023,title:"Ultimate Christmas playlist",src:"2023 · Lucie Sovova",img:null,tone:"t-ink",
+   slogan:"",
+   one:"A shareable Spotify playlist for our customers.",
+   detail:"Free, fun and on-brand: a festive playlist usable online and in shops: the start of a music community that carries across seasons and campaigns.",
+   tags:["Social","Activation"]},
+  {theme:"activations",year:2023,title:"Top winter activities",src:"2023 · Lucie Sovova",img:null,tone:"t-orange",
+   slogan:"",
+   one:"Cosy mini-vlogs of seasonal experiences, by us and influencers.",
+   detail:"Short, genuine videos (a lakeside cottage, a Christmas market, hot cocoa at a café) that show offers in context, with the brand revealed as they unwrap the card and pick from the site.",
+   tags:["Social","Film"]},
+  {theme:"activations",year:2022,title:"Interactive billboards",src:"2022 decks",img:"assets/act-billboards.jpg",
+   slogan:"",
+   one:"Outdoor that people can actually play with.",
+   detail:"A reference wall of interactive OOH (the Economist lightbulb, the pour-your-own-pint poster) as inspiration for hands-on Christmas outdoor.",
+   tags:["OOH","Reference"]},
+  {theme:"activations",year:2022,title:"QR postcard gift",src:"2022 decks",img:"assets/act-qr-postcard.jpg",
+   slogan:"",
+   one:"A simple card whose QR code opens one of our offers.",
+   detail:"Cheap, easy to pack and post, fairly original. Cons noted at the time: the price point, and that it's harder to share with colleagues.",
+   tags:["Concept","POS"]},
+  {theme:"activations",year:2022,title:"Find the hidden experiences",src:"2022 decks",img:null,tone:"t-green",
+   slogan:"",
+   one:"Hide experience icons in the artwork and let people hunt for them.",
+   detail:"In the Christmas-town picture, hide five experience icons; people screenshot and share to their stories, circling what they found.",
+   tags:["Social","Activation"]},
+  {theme:"activations",year:2022,title:"Location-targeted campaign",src:"2022 decks",img:"assets/act-location.jpg",
+   slogan:"",
+   one:"Exclusive creative adjusted to a place or occasion.",
+   detail:"Reference: the playful 'Nepatogus kinas' poster series, adapted line-by-line to its context: a model for hyper-local Christmas executions.",
+   tags:["Reference","Concept"]},
+  {theme:"activations",year:2023,title:"Partner gifts & packaging",src:"2023 decks",img:null,tone:"t-orange",
+   slogan:"",
+   one:"Small, on-brand presents for partners.",
+   detail:"Snowy white sweets and biscuits, chocolate shaped like a car or balloon wrapped in our own paper, and AR-enabled gift cards. A €5–10 range.",
+   tags:["Partner gift"]},
+  {theme:"activations",year:2023,title:"Give-back at Christmas",src:"2023 · Lucie Sovova",img:null,tone:"t-ink",
+   slogan:"",
+   one:"Tie purchases to a good cause.",
+   detail:"Add €1 per purchase to a fundraiser, partner with a charity, or send a 'charity check' in our custom wrapping. A social-responsibility thread that recurs from 2020 on.",
+   tags:["Charity","Partner gift"]},
+  {theme:"activations",year:2024,title:"The big Christmas lottery",src:"2024 · LV & LT",img:null,tone:"t-green",
+   slogan:"",
+   one:"Win a whole year of experiences.",
+   detail:"A headline prize draw (Latvia's 'Big lottery 2024' and Lithuania's idea of winning 100 gifts for 2025) built to drive the entire campaign.",
+   tags:["Activation"]},
+];
+
+// ---------- Render ----------
+const list = document.getElementById('list');
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function rowHTML(it, i){
+  const tag = it.tags[0] || '';
+  return `<button class="card" data-i="${i}">
+    <div class="ccontent">
+      <p class="ctitle">${esc(it.title)}</p>
+      <p class="cdesc">${esc(it.one)}</p>
+    </div>
+    <div class="cfooter">
+      <span class="ctag">${esc(tag)}</span>
+      <span class="cyear">${it.year}</span>
+    </div>
+  </button>`;
+}
+
+list.innerHTML = IDEAS.map(rowHTML).join('');
+
+// ---------- Theme chips ----------
+const themechips = document.getElementById('themechips');
+THEMES.forEach(([id,label])=>{
+  const n = id==='all' ? IDEAS.length : IDEAS.filter(x=>x.theme===id).length;
+  const b = document.createElement('button');
+  b.className='chip'; b.dataset.theme=id; b.setAttribute('aria-pressed', id==='all');
+  b.innerHTML = `${label}<span class="n">${n}</span>`;
+  themechips.appendChild(b);
+});
+
+// ---------- Filtering ----------
+let state = { theme:'all' };
+const rows = [...list.querySelectorAll('.card')];
+const emptyEl = document.getElementById('empty');
+
+function matches(it){
+  return state.theme==='all' || it.theme===state.theme;
+}
+function apply(){
+  let shown=0;
+  rows.forEach((r,i)=>{
+    const ok = matches(IDEAS[i]);
+    r.style.display = ok ? '' : 'none';
+    if(ok) shown++;
+  });
+  emptyEl.classList.toggle('show', shown===0);
+}
+
+themechips.addEventListener('click', e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  state.theme=b.dataset.theme;
+  [...themechips.children].forEach(c=>c.setAttribute('aria-pressed', c===b));
+  apply();
+});
+
+// ---------- Modal ----------
+const modal = document.getElementById('modal');
+const mImg=document.getElementById('m-img'), mTag=document.getElementById('m-tag'),
+      mYr=document.getElementById('m-yr'), mSrc=document.getElementById('m-src'),
+      mTheme=document.getElementById('m-theme'), mTitle=document.getElementById('m-title'),
+      mSlogan=document.getElementById('m-slogan'), mDetail=document.getElementById('m-detail'),
+      mTags=document.getElementById('m-tags');
+let lastFocus=null;
+
+function openModal(i){
+  const it=IDEAS[i];
+  lastFocus=document.activeElement;
+  if(it.img){ mImg.src=it.img; mImg.alt=it.title; mImg.hidden=false; }
+  else { mImg.hidden=true; mImg.removeAttribute('src'); }
+  mTag.textContent = it.tags[0]||'';
+  mYr.textContent = it.year;
+  mSrc.textContent = it.src || '';
+  mTheme.textContent = THEME_LABEL[it.theme];
+  mTitle.textContent = it.title;
+  if(it.slogan){ mSlogan.textContent = it.slogan; mSlogan.style.display=''; }
+  else { mSlogan.style.display='none'; }
+  mDetail.textContent = it.detail;
+  mTags.innerHTML = it.tags.map(t=>`<span>${esc(t)}</span>`).join('');
+  modal.querySelector('.scroll').scrollTop=0;
+  if(typeof modal.showModal==='function') modal.showModal();
+  else modal.setAttribute('open','');
+}
+function closeModal(){
+  if(typeof modal.close==='function') modal.close();
+  else modal.removeAttribute('open');
+  if(lastFocus) lastFocus.focus();
+}
+list.addEventListener('click', e=>{
+  const r=e.target.closest('.card'); if(!r) return;
+  openModal(+r.dataset.i);
+});
+document.getElementById('m-close').addEventListener('click', closeModal);
+modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+
+apply();
+</script>
+</body>
+</html>
